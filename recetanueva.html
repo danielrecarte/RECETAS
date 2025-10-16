@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Receta - MisRecetasPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    :root {
+      --color-50: #FEEBE7;
+      --color-100: #FCC6BB;
+      --color-200: #FAA18F;
+      --color-300: #F87C63;
+      --color-400: #F54927;
+      --color-500: #F4320B;
+      --color-600: #C82909;
+      --color-700: #9C2007;
+      --color-800: #701705;
+      --color-900: #440E03;
+      --color-950: #180501;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #180501 0%, #2a0a03 25%, #440E03 50%, #2a0a03 75%, #180501 100%);
+      background-attachment: fixed;
+      color: var(--color-50);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Efectos de fondo animados */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(244, 50, 11, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(156, 32, 7, 0.06) 0%, transparent 50%);
+      animation: gradientShift 20s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(50px, 50px) rotate(180deg); }
+    }
+
+    /* Partículas flotantes */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20% 30%, rgba(248, 124, 99, 0.3), transparent),
+        radial-gradient(2px 2px at 60% 70%, rgba(252, 198, 187, 0.3), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(244, 50, 11, 0.3), transparent),
+        radial-gradient(2px 2px at 80% 10%, rgba(250, 161, 143, 0.3), transparent);
+      background-size: 200% 200%, 180% 180%, 220% 220%, 190% 190%;
+      background-position: 0% 0%, 100% 100%, 50% 50%, 80% 20%;
+      animation: particleFloat 30s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes particleFloat {
+      0%, 100% { 
+        background-position: 0% 0%, 100% 100%, 50% 50%, 80% 20%;
+        opacity: 0.4;
+      }
+      50% { 
+        background-position: 100% 100%, 0% 0%, 80% 80%, 20% 80%;
+        opacity: 0.6;
+      }
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 60px;
+      background: rgba(12, 12, 12, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(248, 124, 99, 0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    nav.scrolled {
+      background: rgba(12, 12, 12, 0.95);
+      box-shadow: 0 8px 32px rgba(244, 50, 11, 0.2);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-brand:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-logo-img {
+      height: 42px;
+      width: auto;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 2px 8px rgba(244, 50, 11, 0.3));
+    }
+
+    .nav-brand:hover .nav-logo-img {
+      transform: scale(1.05);
+      filter: drop-shadow(0 4px 12px rgba(244, 50, 11, 0.5));
+    }
+
+    nav .nav-center {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f1f1;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-300), var(--color-100));
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--color-200);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, var(--color-50) 0%, var(--color-100) 100%);
+      color: var(--color-600);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(244, 50, 11, 0.3);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(244, 50, 11, 0.5);
+      background: linear-gradient(135deg, var(--color-100) 0%, var(--color-200) 100%);
+    }
+
+    .auth-menu {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(20px);
+      min-width: 200px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      padding: 12px 0;
+      top: 100%;
+      margin-top: 12px;
+      border: 1px solid rgba(248, 124, 99, 0.15);
+    }
+
+    .dropdown-content.active {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown-content a,
+    .dropdown-content button {
+      color: #f1f1f1;
+      padding: 14px 24px;
+      text-decoration: none;
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover,
+    .dropdown-content button:hover {
+      background: rgba(244, 50, 11, 0.2);
+      color: var(--color-200);
+      padding-left: 32px;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .main-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 60px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 80px rgba(244, 50, 11, 0.15);
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid rgba(248, 124, 99, 0.15);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: cardEntry 0.6s ease;
+    }
+
+    @keyframes cardEntry {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        0 0 100px rgba(244, 50, 11, 0.25);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-500), var(--color-300), var(--color-500));
+      border-radius: 20px 20px 0 0;
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 100% 0%; }
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--color-50);
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(244, 50, 11, 0.3);
+      letter-spacing: -0.5px;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-300), transparent);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      animation: fadeInUp 0.5s ease backwards;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .form-group:nth-child(3) { animation-delay: 0.3s; }
+    .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 10px;
+      color: var(--color-100);
+      transition: color 0.3s ease;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid rgba(248, 124, 99, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--color-300);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 4px rgba(248, 124, 99, 0.1);
+      transform: translateY(-2px);
+    }
+
+    input[type="text"]:focus + label,
+    textarea:focus + label,
+    select:focus + label {
+      color: var(--color-300);
+    }
+
+    textarea {
+      resize: none;
+      height: 90px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23F87C63' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    button[type="submit"] {
+      margin-top: 30px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-500) 0%, var(--color-700) 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(244, 50, 11, 0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    button[type="submit"]::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    button[type="submit"]:hover::before {
+      left: 100%;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(244, 50, 11, 0.5);
+      background: linear-gradient(135deg, var(--color-600) 0%, var(--color-800) 100%);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(244, 50, 11, 0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .main-container {
+        padding: 40px 15px;
+      }
+
+      .card {
+        padding: 30px 25px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+</style>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="logo recetas.png" alt="Logo MisRecetasPro" class="nav-logo-img">
+        </a>
+      </div>
+      <div class="nav-center">
+        <ul>
+          <li><a href="recetanueva.html">Receta nueva</a></li>
+          <li><a href="misrecetasfav.html">Mis Recetas Fav</a></li>
+        </ul>
+        <div class="auth-menu">
+          <button class="login-btn" id="authBtn">Iniciar Sesión</button>
+          <div class="dropdown-content" id="authDropdown">
+            <a href="login.html">Iniciar Sesión</a>
+            <a href="https://www.google.com/" id="SalirPagina">Salir</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- FORMULARIO -->
+    <div class="main-container">
+      <div class="card">
+        <h1>Registrar Receta</h1>
+        <form id="recetaForm">
+          <div class="form-group">
+            <label for="nombreReceta">Nombre de la Receta:</label>
+            <input type="text" id="nombreReceta" placeholder="Ej: Pasta al pesto" required>
+          </div>
+
+          <div class="form-group">
+            <label for="descripcionReceta">Descripción y pasos de la Receta:</label>
+            <textarea id="descripcionReceta" placeholder="Describe brevemente la receta..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="tiempoPreparacion">Tiempo de Preparación (minutos):</label>
+            <input type="text" id="tiempoPreparacion" placeholder="Ej: 45" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dificultad">Dificultad:</label>
+            <select id="dificultad" required>
+              <option value="">Seleccione una opción</option>
+              <option value="Principiante">Principiante</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Chef">Chef</option>
+            </select>
+            <label for="tiempo_comida">Tiempo de comida:</label>
+            <select id="tiempo_comida" required>
+              <option value="">Seleccione una opción</option>
+              <option value="DESAYUNO">DESAYUNO</option>
+              <option value="ALMUERZO">ALMUERZO</option>
+              <option value="CENA">CENA</option>
+            </select>
+          </div>
+
+          <button type="submit">Guardar Receta</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const SUPABASE_URL = "https://nfiyroohhhdyfgsroupe.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5maXlyb29oaGhkeWZnc3JvdXBlIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MDI2ODgwNywiZXhwIjoyMDc1ODQ0ODA3fQ.4blaYYsc92x8F1yxOHL_be5NjED-hmuHEHGBKas-j5c";
+
+      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const form = document.getElementById('recetaForm');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nombreReceta = document.getElementById('nombreReceta').value.trim();
+        const descripcionReceta = document.getElementById('descripcionReceta').value.trim();
+        const tiempoPreparacion = parseInt(document.getElementById('tiempoPreparacion').value.trim(), 10);
+        const dificultad = document.getElementById('dificultad').value.trim();
+        const tiempo_comida=document.getElementById('tiempo_comida').value.trim()
+        if (!nombreReceta || !descripcionReceta || !tiempoPreparacion || !dificultad) {
+          alert("Por favor completa todos los campos.");
+          return;
+        }
+        if (isNaN(tiempoPreparacion) || tiempoPreparacion <= 0) {
+          alert("El tiempo debe ser un número mayor a 0.");
+          return;
+        }
+
+        try {
+          const { data, error } = await supabase
+            .from('RECETA')
+            .insert([{
+              nombre_Receta:      nombreReceta,
+              descripcion_Receta: descripcionReceta,
+              tiempo_preparacion: tiempoPreparacion,
+              dificultad:         dificultad,
+              tiempo_comida:       tiempo_comida
+            }]);
+
+          if (error) {
+            console.error("Error al insertar:", error);
+            alert("Error: " + error.message);
+          } else {
+            alert("Receta registrada exitosamente.");
+            form.reset();
+          }
+        } catch (err) {
+          console.error("Error inesperado:", err);
+          alert("Ocurrió un error al enviar los datos.");
+        }
+      });
+
+      // Dropdown functionality
+      const authBtn = document.getElementById('authBtn');
+      const authDropdown = document.getElementById('authDropdown');
+
+      authBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        authDropdown.classList.toggle('active');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.auth-menu')) {
+          authDropdown.classList.remove('active');
+        }
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+    </script>
+</body>
+</html>
